@@ -2,7 +2,7 @@
     "name": "ryzen5/sentiment_analyzer",
     "autoload": {
         "psr-4": {
-            "Ryzen5\\SentimentAnalyzer\\": "src/"
+            "App\\": "src/"
         }
     },
     "authors": [

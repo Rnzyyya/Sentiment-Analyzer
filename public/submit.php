@@ -4,9 +4,20 @@
  * Processes sentiment analysis requests
  */
 
-require_once __DIR__ . '/../vendor/autoload.php';
+// Include PHP-ML classes or fallback to keyword-based if not available
+if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
+    require_once __DIR__ . '/../vendor/autoload.php';
+    define('HAVE_PHPML', true);
+} else {
+    define('HAVE_PHPML', false);
+    // Will use keyword fallback in MLProcessor
+}
+
+require_once __DIR__ . '/../src/MLProcessor.php';
+require_once __DIR__ . '/../src/Database.php';
 
 use App\MLProcessor;
+use App\Database;
 
 // Check if form was submitted
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -26,11 +37,38 @@ try {
     // Initialize ML Processor
     $mlProcessor = new MLProcessor();
     
-    // Analyze sentiment
-    $result = $mlProcessor->analyzeSentiment($text);
+    // Analyze sentiment with confidence
+    $result = $mlProcessor->analyzeSentiment($text, true);
     
-    // Redirect back with result
-    header('Location: index.php?result=' . urlencode($result));
+    // Handle both old string format and new array format
+    if (is_array($result)) {
+        $sentiment = $result['sentiment'];
+        $confidence = $result['confidence'] ?? 0.5;
+        $method = $result['method'] ?? 'unknown';
+        
+        // Save to database
+        try {
+            $db = new Database();
+            $db->saveAnalysis($text, $sentiment, $confidence, $method);
+        } catch (Exception $e) {
+            error_log('Database save error: ' . $e->getMessage());
+        }
+        
+        // Redirect back with result data
+        header('Location: index.php?result=' . urlencode($sentiment) . 
+               '&confidence=' . urlencode($confidence) . 
+               '&method=' . urlencode($method));
+    } else {
+        // Fallback for old format
+        try {
+            $db = new Database();
+            $db->saveAnalysis($text, $result, 0.5, 'fallback');
+        } catch (Exception $e) {
+            error_log('Database save error: ' . $e->getMessage());
+        }
+        
+        header('Location: index.php?result=' . urlencode($result));
+    }
     exit;
     
 } catch (Exception $e) {

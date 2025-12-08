@@ -1,38 +1,62 @@
 /**
- * Sentiment Analyzer JavaScript
- * Client-side functionality for the sentiment analyzer
+ * Enhanced Sentiment Analyzer JavaScript
+ * Client-side functionality with real-time feedback and animations
  */
 
 document.addEventListener('DOMContentLoaded', function() {
     
-    // Form validation
+    // Form validation and submission
     const sentimentForm = document.getElementById('sentimentForm');
+    const textInput = document.getElementById('text_input');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnLoader = document.getElementById('btnLoader');
+    const charCount = document.getElementById('char-count');
+    
     if (sentimentForm) {
         sentimentForm.addEventListener('submit', function(e) {
-            const textInput = document.getElementById('text_input');
-            
             if (!textInput.value.trim()) {
                 e.preventDefault();
-                alert('Please enter some text to analyze.');
+                showNotification('Please enter some text to analyze.', 'error');
+                textInput.focus();
                 return false;
             }
             
             // Show loading state
-            const submitBtn = sentimentForm.querySelector('button[type="submit"]');
             if (submitBtn) {
                 submitBtn.disabled = true;
-                submitBtn.textContent = 'Analyzing...';
+                btnText.textContent = 'Analyzing...';
+                btnLoader.style.display = 'inline-block';
             }
         });
     }
     
-    // Character counter (optional)
-    const textInput = document.getElementById('text_input');
+    // Real-time character counter
+    if (textInput && charCount) {
+        function updateCharCount() {
+            const length = textInput.value.length;
+            const words = textInput.value.trim().split(/\s+/).filter(word => word.length > 0).length;
+            charCount.textContent = `${length} characters • ${words} words`;
+            
+            // Change color based on length
+            if (length > 1000) {
+                charCount.style.color = 'var(--danger-color)';
+            } else if (length > 500) {
+                charCount.style.color = 'var(--warning-color)';
+            } else {
+                charCount.style.color = 'var(--text-secondary)';
+            }
+        }
+        
+        textInput.addEventListener('input', updateCharCount);
+        updateCharCount(); // Initial count
+    }
+    
+    // Auto-resize textarea
     if (textInput) {
         textInput.addEventListener('input', function() {
-            const length = this.value.length;
-            // You can add a character counter display here if needed
-            console.log('Character count:', length);
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
         });
     }
     
@@ -45,65 +69,65 @@ document.addEventListener('DOMContentLoaded', function() {
     } else if (error === 'analysis_failed') {
         showNotification('Analysis failed. Please try again.', 'error');
     }
+    
+    // Animate result box if present
+    const resultBox = document.querySelector('.result-box');
+    if (resultBox) {
+        // Animate confidence bar
+        const confidenceFill = resultBox.querySelector('.confidence-fill');
+        if (confidenceFill) {
+            const width = confidenceFill.style.width;
+            confidenceFill.style.width = '0%';
+            setTimeout(() => {
+                confidenceFill.style.width = width;
+            }, 100);
+        }
+        
+        // Scroll to result
+        setTimeout(() => {
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+    }
+    
+    // Add smooth scroll behavior
+    document.documentElement.style.scrollBehavior = 'smooth';
 });
 
 /**
- * Show notification message
+ * Show notification message with enhanced styling
  * @param {string} message - The message to display
  * @param {string} type - Type of notification (success, error, info)
  */
 function showNotification(message, type = 'info') {
+    // Remove existing notifications
+    const existing = document.querySelectorAll('.notification');
+    existing.forEach(n => n.remove());
+    
     // Create notification element
     const notification = document.createElement('div');
     notification.className = `notification notification-${type}`;
-    notification.textContent = message;
-    notification.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        padding: 15px 20px;
-        background-color: ${type === 'error' ? '#e74c3c' : '#3498db'};
-        color: white;
-        border-radius: 4px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        z-index: 1000;
-        animation: slideIn 0.3s ease-out;
+    
+    // Add icon based on type
+    const icons = {
+        success: '✓',
+        error: '✕',
+        info: 'ℹ'
+    };
+    
+    notification.innerHTML = `
+        <span style="font-size: 1.25rem; font-weight: bold;">${icons[type] || icons.info}</span>
+        <span>${message}</span>
     `;
     
     document.body.appendChild(notification);
     
-    // Remove after 3 seconds
+    // Remove after 4 seconds
     setTimeout(() => {
-        notification.style.animation = 'slideOut 0.3s ease-out';
+        notification.style.animation = 'slideOutRight 0.3s ease-out';
         setTimeout(() => {
-            notification.remove();
+            if (notification.parentNode) {
+                notification.remove();
+            }
         }, 300);
-    }, 3000);
+    }, 4000);
 }
-
-// Add animation styles
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes slideIn {
-        from {
-            transform: translateX(100%);
-            opacity: 0;
-        }
-        to {
-            transform: translateX(0);
-            opacity: 1;
-        }
-    }
-    
-    @keyframes slideOut {
-        from {
-            transform: translateX(0);
-            opacity: 1;
-        }
-        to {
-            transform: translateX(100%);
-            opacity: 0;
-        }
-    }
-`;
-document.head.appendChild(style);
