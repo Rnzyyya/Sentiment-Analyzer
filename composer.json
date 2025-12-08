@@ -1,0 +1,17 @@
+{
+    "name": "ryzen5/sentiment_analyzer",
+    "autoload": {
+        "psr-4": {
+            "Ryzen5\\SentimentAnalyzer\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Rnzyyya",
+            "email": "shaison61@gmail.com"
+        }
+    ],
+    "require": {
+        "php-ai/php-ml": "^0.10.0"
+    }
+}

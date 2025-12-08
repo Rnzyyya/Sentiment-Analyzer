@@ -1,0 +1,26 @@
+text,sentiment
+"I love this product! It's amazing!",positive
+"This is the best day ever!",positive
+"Excellent service and great quality",positive
+"I'm so happy with my purchase",positive
+"Outstanding performance, highly recommend",positive
+"Terrible experience, very disappointed",negative
+"This is the worst product I've ever bought",negative
+"Poor quality and bad customer service",negative
+"I hate this, complete waste of money",negative
+"Awful, wouldn't recommend to anyone",negative
+"It's okay, nothing special",neutral
+"Average product, meets expectations",neutral
+"Not bad, not great either",neutral
+"It works as described",neutral
+"Standard quality for the price",neutral
+"Fantastic! Exceeded all my expectations",positive
+"Really impressive features and design",positive
+"Love it! Best purchase this year",positive
+"Horrible quality, broke after one use",negative
+"Very frustrating and disappointing",negative
+"Completely useless, total waste",negative
+"Pretty good overall experience",positive
+"Works well, no complaints",neutral
+"Terrible value for money",negative
+"Amazing quality and fast delivery",positive

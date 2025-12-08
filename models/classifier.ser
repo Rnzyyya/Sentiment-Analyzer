@@ -1,0 +1,1 @@
+a:3:{s:4:"type";s:10:"classifier";s:7:"version";s:5:"1.0.0";s:5:"model";a:2:{s:7:"classes";a:3:{i:0;s:8:"positive";i:1;s:8:"negative";i:2;s:7:"neutral";}s:11:"description";s:50:"Placeholder for trained sentiment classifier model";}}
