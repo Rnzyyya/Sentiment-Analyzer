@@ -15,10 +15,13 @@ if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
 
 $pageTitle = 'Admin Dashboard';
 require_once __DIR__ . '/../views/header.php';
+// Choose database: Database (SQLite) or DatabaseMySQL (MySQL)
 require_once __DIR__ . '/../src/Database.php';
+// require_once __DIR__ . '/../src/DatabaseMySQL.php'; // Uncomment to use MySQL instead
 require_once __DIR__ . '/../src/MLProcessor.php';
 
 use App\Database;
+// use App\DatabaseMySQL; // Uncomment to use MySQL instead
 use App\MLProcessor;
 
 // TODO: Add authentication check here

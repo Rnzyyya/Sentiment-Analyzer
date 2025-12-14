@@ -5,7 +5,7 @@
  */
 
 $pageTitle = 'Home';
-require_once __DIR__ . '/../views/header.php';
+require_once __DIR__ . '/views/header.php';
 ?>
 
 <div class="container">
@@ -13,7 +13,7 @@ require_once __DIR__ . '/../views/header.php';
     <p style="text-align: center; margin-bottom: 2rem;">Enter your text below to analyze its sentiment using advanced machine learning</p>
     
     <div class="card" style="max-width: 800px; margin: 0 auto;">
-        <form action="submit.php" method="POST" id="sentimentForm">
+        <form action="public/submit.php" method="POST" id="sentimentForm">
             <div class="form-group">
                 <label for="text_input">Text to Analyze</label>
                 <textarea 
@@ -77,4 +77,4 @@ require_once __DIR__ . '/../views/header.php';
     <?php endif; ?>
 </div>
 
-<?php require_once __DIR__ . '/../views/footer.php'; ?>
+<?php require_once __DIR__ . '/views/footer.php'; ?>

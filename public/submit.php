@@ -14,14 +14,17 @@ if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
 }
 
 require_once __DIR__ . '/../src/MLProcessor.php';
+// Choose database: Database (SQLite) or DatabaseMySQL (MySQL)
 require_once __DIR__ . '/../src/Database.php';
+// require_once __DIR__ . '/../src/DatabaseMySQL.php'; // Uncomment to use MySQL instead
 
 use App\MLProcessor;
 use App\Database;
+// use App\DatabaseMySQL; // Uncomment to use MySQL instead
 
 // Check if form was submitted
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: index.php');
+    header('Location: ../index.php');
     exit;
 }
 
@@ -29,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $text = $_POST['text_input'] ?? '';
 
 if (empty($text)) {
-    header('Location: index.php?error=empty');
+    header('Location: ../index.php?error=empty');
     exit;
 }
 
@@ -55,7 +58,7 @@ try {
         }
         
         // Redirect back with result data
-        header('Location: index.php?result=' . urlencode($sentiment) . 
+        header('Location: ../index.php?result=' . urlencode($sentiment) . 
                '&confidence=' . urlencode($confidence) . 
                '&method=' . urlencode($method));
     } else {
@@ -67,13 +70,13 @@ try {
             error_log('Database save error: ' . $e->getMessage());
         }
         
-        header('Location: index.php?result=' . urlencode($result));
+        header('Location: ../index.php?result=' . urlencode($result));
     }
     exit;
     
 } catch (Exception $e) {
     // Log error and redirect
     error_log('Sentiment Analysis Error: ' . $e->getMessage());
-    header('Location: index.php?error=analysis_failed');
+    header('Location: ../index.php?error=analysis_failed');
     exit;
 }

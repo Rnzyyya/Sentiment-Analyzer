@@ -2,6 +2,12 @@
 
 A modern, PHP-based sentiment analysis application powered by machine learning with a beautiful, responsive web interface.
 
+## 🔗 Links
+
+- **YouTube Video**: [Watch Demo](https://youtu.be/UIfEC8s6QA8)
+- **Deployed Link**: [SentimentAnalyzer.infinityfree.me](https://SentimentAnalyzer.infinityfree.me)
+- **Canva Design**: [View Design](https://www.canva.com/design/DAG7K8KrClY/6LC38SfPG_xTqyn0KjSn1g/edit?utm_content=DAG7K8KrClY&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
 ## ✨ Features
 
 ### Machine Learning
@@ -30,7 +36,7 @@ A modern, PHP-based sentiment analysis application powered by machine learning w
 - **Efficient Storage**: Optimized database schema with indexes for fast queries
 - **Statistics Tracking**: Automatic calculation of sentiment distribution
 
-## 🚀 Installation
+##  Installation
 
 1. **Clone the repository**
    ```bash
@@ -67,7 +73,7 @@ sentiment_analyzer/
 │── README.md              # Project documentation
 │── .gitignore            # Git ignore rules
 │── /public               # Public-facing files
-│    ├── index.php        # User interface
+│
 │    ├── submit.php       # Form submission handler
 │    ├── admin.php        # Admin dashboard
 │    └── assets/          # Static assets
@@ -88,8 +94,9 @@ sentiment_analyzer/
 │── /views                # View templates
 │    ├── header.php       # Header template
 │    └── footer.php       # Footer template
-└── /docs                 # Documentation
-     └── presentation.txt # Presentation materials
+│─── /docs                 # Documentation
+│    └── presentation.txt # Presentation materials
+│── index.php        # User interface
 ```
 
 ## 🎯 Usage
@@ -134,6 +141,25 @@ text,sentiment
 
 ### Database
 The SQLite database is automatically created in `/data/analyses.db` on first use. No manual setup required.
+
+## ⚠️ Important Instructions
+
+- **Default DB is SQLite**: Works out-of-the-box. Data file: `data/analyses.db`.
+- **Switch to MySQL (optional)**:
+  - Create a DB named `sentiment_analyzer` in phpMyAdmin.
+  - In `public/submit.php` and `public/admin.php`, uncomment `DatabaseMySQL` lines and comment the SQLite ones.
+  - Update credentials in `src/DatabaseMySQL.php` if needed.
+- **Retraining the model**:
+  - Go to `admin.php` and click “Retrain Model”.
+  - Ensure `vendor/` exists (run `composer install`), the dataset files are readable, and `models/` is writable.
+- **Permissions**:
+  - `data/` and `models/` must be writable by the web server.
+- **Environment**:
+  - PHP ≥ 7.4 with SQLite (default) or MySQL PDO extension if you switch.
+  - php-ai/php-ml installed via `composer install`.
+- **Security**:
+  - Admin has no auth; add authentication before production.
+  - Sanitize/validate inputs (already in place) and consider rate limiting.
 
 ## 📊 Model Evaluation
 
@@ -181,10 +207,9 @@ Enhance the keyword-based fallback by modifying the sentiment lexicons in `MLPro
 
 All rights reserved.
 
-## 👤 Author
-
-Rnzyyya (shaison61@gmail.com)
+## 👤 Authors
+Diamante, Karll Waitan
+Fule, Tatz
+Ramos, Renz Rayson
 
 ---
-
-**Powered by Machine Learning** 🤖
