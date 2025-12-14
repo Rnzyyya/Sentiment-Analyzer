@@ -208,8 +208,11 @@ Enhance the keyword-based fallback by modifying the sentiment lexicons in `MLPro
 All rights reserved.
 
 ## 👤 Authors
-Diamante, Karll Waitan
-Fule, Tatz
-Ramos, Renz Rayson
+
+| Name                  | Contributions    |
+|-----------------------|------------------|
+| Diamante, Karll Waitan | UI/UX           |
+| Fule, Tatz           | ML Development  |
+| Ramos, Renz Rayson   | Backend         |
 
 ---
